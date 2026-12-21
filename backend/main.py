@@ -21,3 +21,11 @@ def health():
         "status": "ok",
         "db": "connected"
     }
+
+
+from backend.search import router as search_router
+app.include_router(search_router)
+
+
+from backend.cart import router as cart_router
+app.include_router(cart_router)
