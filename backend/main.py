@@ -38,4 +38,7 @@ app.include_router(search_router)
 from backend.cart import router as cart_router
 app.include_router(cart_router)
 
+from backend.auth import router as auth_router
+app.include_router(auth_router)
+
 app.mount("/", mcp_app)
