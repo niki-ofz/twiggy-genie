@@ -1,12 +1,20 @@
 
 import os
 import psycopg
+import contextlib
+from backend.mcp_tools import mcp, mcp_app
 from dotenv import load_dotenv
 from fastapi import FastAPI
 
 load_dotenv()
 
 app = FastAPI(title="Twiggy Genie API")
+@contextlib.asynccontextmanager
+async def lifespan(app):
+    async with mcp.session_manager.run():
+        yield
+
+app = FastAPI(lifespan=lifespan)
 
 from backend.eval import router as eval_router
 app.include_router(eval_router)
@@ -29,3 +37,5 @@ app.include_router(search_router)
 
 from backend.cart import router as cart_router
 app.include_router(cart_router)
+
+app.mount("/", mcp_app)
