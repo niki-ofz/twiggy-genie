@@ -69,10 +69,14 @@ def run(fn, *args):
 
 @mcp.tool()
 def search_restaurants(query: str = "", cuisine: str = "", max_price: int | None = None,
-                       min_rating: float = 0, max_eta_minutes: int | None = None) -> SearchOut:
+                       min_rating: float = 0, max_eta_minutes: int | None = None,
+                       min_spice_level: int = 0, max_spice_level: int = 5) -> SearchOut:
     """Find open restaurants in the user's city with dishes that match their diet and allergens.
-    `query` matches dish names (for example "biryani"). Prices are in rupees."""
-    dishes = search_dishes(me(), query, cuisine, max_price, min_rating, max_eta_minutes)
+    `query` matches dish names only (for example "biryani"), never put words like "spicy" in it.
+    Spice level is 1 (mild) to 5 (very hot): for "spicy" use min_spice_level=3, for "mild" max_spice_level=2.
+    Prices are in rupees."""
+    dishes = search_dishes(me(), query, cuisine, max_price, min_rating, max_eta_minutes,
+                           min_spice_level, max_spice_level)
     grouped = {}
     for d in dishes:
         g = grouped.setdefault(d["restaurant_id"], {"id": d["restaurant_id"],

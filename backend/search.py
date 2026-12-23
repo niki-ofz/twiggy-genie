@@ -20,7 +20,8 @@ def current_user(cred=Depends(bearer)):
         raise HTTPException(401, "Invalid token")
     return user
 
-def search_dishes(user, query="", cuisine="", max_price=None, min_rating=0, max_eta=None):
+def search_dishes(user, query="", cuisine="", max_price=None, min_rating=0, max_eta=None,
+                  min_spice=0, max_spice=5):
     sql = """
         SELECT d.id, d.name, d.price, d.spice_level, d.prep_minutes,
                r.id AS restaurant_id, r.name AS restaurant, r.lat, r.lng, r.rating
@@ -31,6 +32,7 @@ def search_dishes(user, query="", cuisine="", max_price=None, min_rating=0, max_
           AND NOT EXISTS (SELECT 1 FROM unnest(d.allergens) a WHERE lower(a) = ANY(%s))
           AND d.name ILIKE %s AND r.cuisine ILIKE %s
           AND d.price <= %s AND r.rating >= %s
+          AND d.spice_level BETWEEN %s AND %s
         ORDER BY r.rating DESC, d.price
     """
     price_limit = user["budget"] if max_price is None else max_price
@@ -40,7 +42,7 @@ def search_dishes(user, query="", cuisine="", max_price=None, min_rating=0, max_
             (user["city"],)).fetchone()
         rows = conn.execute(sql, (
             user["city"], DIETS[user["diet"]], user["diet"] == "jain", user["allergens"],
-            f"%{query}%", f"%{cuisine}%", price_limit, min_rating)).fetchall()
+            f"%{query}%", f"%{cuisine}%", price_limit, min_rating, min_spice, max_spice)).fetchall()
 
     results = []
     for row in rows:

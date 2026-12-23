@@ -16,6 +16,8 @@ async def lifespan(app):
 
 app = FastAPI(lifespan=lifespan)
 
+
+
 from backend.eval import router as eval_router
 app.include_router(eval_router)
 
@@ -40,5 +42,8 @@ app.include_router(cart_router)
 
 from backend.auth import router as auth_router
 app.include_router(auth_router)
+
+from backend.chat import router as chat_router
+app.include_router(chat_router)
 
 app.mount("/", mcp_app)

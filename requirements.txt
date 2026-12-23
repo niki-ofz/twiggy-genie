@@ -3,3 +3,4 @@ uvicorn
 mcp<2
 psycopg[binary]
 python-dotenv
+openai
