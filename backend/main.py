@@ -5,6 +5,8 @@ import contextlib
 from backend.mcp_tools import mcp, mcp_app
 from dotenv import load_dotenv
 from fastapi import FastAPI
+from pathlib import Path
+from fastapi.responses import FileResponse
 
 load_dotenv()
 
@@ -45,5 +47,10 @@ app.include_router(auth_router)
 
 from backend.chat import router as chat_router
 app.include_router(chat_router)
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse(Path(__file__).resolve().parent.parent / "web" / "index.html")
 
 app.mount("/", mcp_app)

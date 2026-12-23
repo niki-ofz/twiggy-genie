@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twiggy Genie</title>
+<style>
+:root{--bg:#fff7ef;--card:#fff;--ink:#2b2118;--muted:#7a6a5c;--brand:#f26b1d;--line:#eadfd3;--ok:#1f8a4c;--bad:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;gap:12px;align-items:center;padding:12px 20px;background:var(--brand);color:#fff}
+header h1{font-size:20px;margin:0;flex:1}
+header small{opacity:.9}
+button{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:14px;cursor:pointer}
+button.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+header button.ghost{color:#fff;border-color:#fff}
+button:disabled{opacity:.5;cursor:default}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;color:var(--ink)}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.auth{max-width:420px;margin:30px auto}
+.auth button{width:100%;margin-top:16px}
+.link{background:none;color:var(--brand);padding:0;margin-top:12px;width:auto!important;text-decoration:underline}
+.err{color:var(--bad)}
+#app{display:grid;grid-template-columns:1fr 320px;gap:16px;padding:16px;height:calc(100vh - 56px)}
+.chat{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:0}
+#log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 13px;border-radius:12px;line-height:1.45;font-size:15px}
+.msg.user{align-self:flex-end;background:var(--brand);color:#fff}
+.msg.bot{align-self:flex-start;background:#f5ece2}
+details{margin-top:8px;font-size:12.5px;color:var(--muted)}
+details div{margin:4px 0;word-break:break-word}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+#chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 8px}
+#chips button{background:#fff;color:var(--ink);border:1px solid var(--line);font-size:13px}
+#confirmBar{display:flex;gap:8px;align-items:center;padding:8px 16px;background:#e9f7ef;border-top:1px solid var(--line)}
+#confirmBar span{flex:1;font-size:14px}
+#chatForm{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.cart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto}
+.cart h3{margin:0 0 10px}
+.line{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.total{display:flex;justify-content:space-between;font-weight:700;margin:12px 0}
+.hint{color:var(--muted);font-size:13px}
+@media(max-width:800px){#app{grid-template-columns:1fr;height:auto}.chat{height:70vh}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Twiggy Genie</h1>
+  <small id="who"></small>
+  <button id="logout" class="ghost" hidden>Log out</button>
+</header>
+
+<section id="auth" class="card auth">
+  <h2 id="authTitle">Log in</h2>
+  <form id="authForm">
+    <label>Email</label><input id="email" type="email" required>
+    <label>Password (min 8 characters)</label><input id="password" type="password" minlength="8" required>
+    <div id="signupOnly" hidden>
+      <label>Diet</label>
+      <select id="diet">
+        <option value="veg">Vegetarian</option>
+        <option value="nonveg">Non-vegetarian</option>
+        <option value="eggetarian">Eggetarian</option>
+        <option value="jain">Jain</option>
+      </select>
+      <label>Allergens (comma separated, for example peanut, milk)</label><input id="allergens">
+      <label>City</label>
+      <select id="city">
+        <option>Chennai</option><option>Bengaluru</option><option>Mumbai</option>
+        <option>Delhi</option><option>Hyderabad</option><option>Pune</option>
+      </select>
+      <label>Default budget (&#8377;)</label><input id="budget" type="number" value="500" min="50">
+      <label>Delivery address</label><input id="address">
+    </div>
+    <button id="authBtn" type="submit">Log in</button>
+    <p id="authErr" class="err"></p>
+  </form>
+  <button id="toggleAuth" class="link" type="button">New here? Create an account</button>
+</section>
+
+<main id="app" hidden>
+  <section class="chat">
+    <div id="log"></div>
+    <div id="chips"></div>
+    <div id="confirmBar" hidden>
+      <span>Ready to order?</span>
+      <button id="yesBtn" type="button">Yes, place order</button>
+      <button id="noBtn" type="button" class="ghost">No, change it</button>
+    </div>
+    <form id="chatForm">
+      <input id="msg" placeholder="Ask Genie for food..." autocomplete="off">
+      <button id="send" type="submit">Send</button>
+    </form>
+  </section>
+  <aside class="cart">
+    <h3>Your cart</h3>
+    <div id="cart"></div>
+    <button id="newChat" class="ghost" type="button" style="margin-top:16px">New chat</button>
+  </aside>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+const RS = "\u20b9";
+let token = localStorage.getItem("genie_token");
+let signup = false, busy = false;
+
+async function api(path, opts = {}) {
+  const headers = {"Content-Type": "application/json"};
+  if (token) headers.Authorization = "Bearer " + token;
+  const res = await fetch(path, {...opts, headers});
+  let data = null;
+  try { data = await res.json(); } catch (e) {}
+  if (!res.ok) {
+    if (res.status === 401 && !path.startsWith("/api/auth")) logout();
+    const d = data && data.detail;
+    throw new Error(typeof d === "string" ? d : (d ? JSON.stringify(d) : "Request failed (" + res.status + ")"));
+  }
+  return data;
+}
+
+function logout() {
+  token = null;
+  localStorage.removeItem("genie_token");
+  $("app").hidden = true; $("auth").hidden = false;
+  $("logout").hidden = true; $("who").textContent = "";
+}
+
+function setMode(isSignup) {
+  signup = isSignup;
+  $("signupOnly").hidden = !signup;
+  $("authTitle").textContent = signup ? "Create account" : "Log in";
+  $("authBtn").textContent = signup ? "Sign up" : "Log in";
+  $("toggleAuth").textContent = signup ? "Have an account? Log in" : "New here? Create an account";
+}
+$("toggleAuth").onclick = () => setMode(!signup);
+
+$("authForm").onsubmit = async e => {
+  e.preventDefault();
+  $("authErr").textContent = "";
+  const body = {email: $("email").value, password: $("password").value};
+  if (signup) {
+    Object.assign(body, {
+      diet: $("diet").value,
+      allergens: $("allergens").value.split(",").map(a => a.trim()).filter(Boolean),
+      city: $("city").value, budget: parseInt($("budget").value || "500", 10),
+      address: $("address").value
+    });
+  }
+  try {
+    const r = await api(signup ? "/api/auth/signup" : "/api/auth/login", {method: "POST", body: JSON.stringify(body)});
+    token = r.token;
+    localStorage.setItem("genie_token", token);
+    await startApp();
+  } catch (err) { $("authErr").textContent = err.message; }
+};
+
+function addMsg(role, html) {
+  const el = document.createElement("div");
+  el.className = "msg " + role;
+  el.innerHTML = html;
+  $("log").appendChild(el);
+  $("log").scrollTop = $("log").scrollHeight;
+  return el;
+}
+
+function traceEl(trace) {
+  const d = document.createElement("details");
+  const s = document.createElement("summary");
+  s.textContent = "Tool calls (" + trace.length + ")";
+  d.appendChild(s);
+  trace.forEach(t => {
+    const row = document.createElement("div");
+    row.innerHTML = '<span class="' + (t.ok ? "ok" : "bad") + '">' + (t.ok ? "OK" : "FAILED") + "</span> <b>" +
+      esc(t.tool) + "</b>(" + esc(JSON.stringify(t.args)) + ")";
+    d.appendChild(row);
+  });
+  return d;
+}
+
+function renderCart(cart) {
+  const items = (cart && cart.items) || [];
+  if (!items.length) { $("cart").innerHTML = '<p class="hint">Cart is empty. Ask Genie for something tasty.</p>'; return; }
+  $("cart").innerHTML = items.map(i =>
+    '<div class="line"><span>' + esc(i.quantity) + " x " + esc(i.name) + "</span><span>" + RS + esc(i.price * i.quantity) + "</span></div>"
+  ).join("") + '<div class="total"><span>Total</span><span>' + RS + esc(cart.total) + "</span></div>";
+}
+
+async function send(text) {
+  text = (text || "").trim();
+  if (!text || busy) return;
+  busy = true; $("send").disabled = true; $("confirmBar").hidden = true; $("chips").innerHTML = "";
+  addMsg("user", esc(text));
+  $("msg").value = "";
+  const wait = addMsg("bot", "<i>Genie is thinking... (the first request can take up to a minute)</i>");
+  try {
+    const r = await api("/api/chat", {method: "POST", body: JSON.stringify({message: text})});
+    wait.remove();
+    const el = addMsg("bot", fmt(r.reply));
+    if (r.trace && r.trace.length) el.appendChild(traceEl(r.trace));
+    renderCart(r.cart);
+    const done = (r.trace || []).filter(t => t.ok).map(t => t.tool);
+    $("confirmBar").hidden = !(done.includes("preview_order") && !done.includes("place_order"));
+  } catch (err) {
+    wait.remove();
+    addMsg("bot", '<span class="err">' + esc(err.message) + "</span>");
+  }
+  busy = false; $("send").disabled = false; $("msg").focus();
+}
+
+$("chatForm").onsubmit = e => { e.preventDefault(); send($("msg").value); };
+$("yesBtn").onclick = () => send("yes");
+$("noBtn").onclick = () => { $("confirmBar").hidden = true; $("msg").value = "No, "; $("msg").focus(); };
+$("logout").onclick = logout;
+$("newChat").onclick = async () => {
+  try { await api("/api/chat", {method: "DELETE"}); } catch (e) {}
+  $("log").innerHTML = ""; $("confirmBar").hidden = true; greet();
+};
+
+function greet() {
+  addMsg("bot", "Hi! I'm Genie. Tell me what you feel like eating, and mention budget, spice level or delivery time. I'll keep your diet and allergens safe.");
+  $("chips").innerHTML = "";
+  ["Spicy veg dinner under " + RS + "300", "Something that arrives in 30 minutes", "Show me a good biryani"].forEach(t => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = t; b.onclick = () => send(t);
+    $("chips").appendChild(b);
+  });
+}
+
+async function startApp() {
+  const me = await api("/api/me");
+  $("who").textContent = me.email + " | " + me.diet + " | " + me.city + " | allergens: " + ((me.allergens || []).join(", ") || "none");
+  $("auth").hidden = true; $("app").hidden = false; $("logout").hidden = false;
+  $("log").innerHTML = ""; greet();
+  try { renderCart(await api("/api/cart")); } catch (e) {}
+}
+
+if (token) startApp().catch(logout);
+</script>
+</body>
+</html>
