@@ -9,6 +9,27 @@ bearer = HTTPBearer()
 DIETS = {"veg": ["veg"], "jain": ["veg"], "eggetarian": ["veg", "egg"],
          "nonveg": ["veg", "egg", "nonveg"]}
 
+_GROUPS = {
+    "peanut": ["peanut", "peanuts", "groundnut", "groundnuts"],
+    "tree_nut": ["tree nut", "tree nuts", "tree_nut", "treenut", "almond", "almonds",
+                 "cashew", "cashews", "walnut", "walnuts", "pistachio", "hazelnut", "pecan"],
+    "dairy": ["dairy", "milk", "lactose", "cheese", "butter", "ghee", "curd"],
+    "gluten": ["gluten", "wheat"],
+    "soy": ["soy", "soya", "soybean", "soybeans"],
+    "egg": ["egg", "eggs"],
+    "shellfish": ["shellfish", "prawn", "prawns", "shrimp", "crab", "lobster"],
+}
+ALIASES = {w: [k] for k, ws in _GROUPS.items() for w in ws}
+ALIASES.update({"nut": ["peanut", "tree_nut"], "nuts": ["peanut", "tree_nut"]})
+
+def normalize_allergens(items):
+    out = set()
+    for raw in items or []:
+        a = raw.strip().lower().replace("-", " ")
+        if a:
+            out.update(ALIASES.get(a, [a.replace(" ", "_")]))
+    return sorted(out)
+
 def db():
     return psycopg.connect(os.environ["DATABASE_URL"], row_factory=dict_row)
 

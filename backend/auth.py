@@ -4,7 +4,7 @@ import psycopg
 from dotenv import load_dotenv
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-from backend.search import current_user, db
+from backend.search import current_user, db , normalize_allergens
 
 router = APIRouter()
 Diet = Literal["veg", "jain", "eggetarian", "nonveg"]
@@ -54,7 +54,7 @@ def signup(p: SignupIn):
                 "INSERT INTO users (email, password_hash, diet, allergens, city, budget, address, token_hash) "
                 "VALUES (%s,%s,%s,%s,%s,%s,%s,%s)",
                 (email, hash_password(p.password), p.diet,
-                 [a.strip().lower() for a in p.allergens], p.city, p.budget, p.address,
+                 normalize_allergens(p.allergens), p.city, p.budget, p.address,
                  token_hash(token)))
     except psycopg.errors.UniqueViolation:
         raise HTTPException(409, "Email already registered")
@@ -80,7 +80,7 @@ def get_me(user=Depends(current_user)):
 def update_me(p: ProfileUpdate, user=Depends(current_user)):
     updates = p.model_dump(exclude_none=True)
     if "allergens" in updates:
-        updates["allergens"] = [a.strip().lower() for a in updates["allergens"]]
+        updates["allergens"] = normalize_allergens(updates["allergens"])
     if updates:
         sets = ", ".join(f"{k}=%s" for k in updates)
         with db() as conn:

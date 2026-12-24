@@ -3,6 +3,7 @@ from typing import Literal
 import psycopg
 from fastapi import APIRouter
 from pydantic import BaseModel
+from backend.search import normalize_allergens
 
 router = APIRouter()
 
@@ -20,6 +21,6 @@ def create_token(p: Profile):
         conn.execute(
             "INSERT INTO users (diet, allergens, city, budget, token_hash) "
             "VALUES (%s, %s, %s, %s, %s)",
-            (p.diet, [a.strip().lower() for a in p.allergens], p.city, p.budget, token_hash),
+            (p.diet,  normalize_allergens(p.allergens) , p.city, p.budget, token_hash),
         )
     return {"token": token}
