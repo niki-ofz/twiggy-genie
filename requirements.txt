@@ -1,6 +1,7 @@
 fastapi
 uvicorn
 mcp<2
-psycopg[binary]
+psycopg[binary,pool]
 python-dotenv
 openai
+httpx

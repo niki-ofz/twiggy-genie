@@ -1,0 +1,29 @@
+{
+  "summary": {
+    "date": "2026-12-24 17:54",
+    "target": "http://127.0.0.1:8000",
+    "model": "openai/gpt-oss-120b",
+    "runs": 1,
+    "task_success": "1/1 (100%)",
+    "constraint_violations": 0,
+    "avg_tool_calls": 3.0,
+    "avg_latency_seconds": 25.7,
+    "total_tokens": 6247,
+    "estimated_cost_usd": 0.0012,
+    "cost_per_task_usd": 0.00124
+  },
+  "rows": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "latency": 25.7,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 3,
+      "prompt_tokens": 5578,
+      "completion_tokens": 669,
+      "reply": "Mysore Masala Dosa (Regular) – Rs 272, ETA ≈ 18 minutes. Total: Rs 272. Shall I place this order?",
+      "success": true
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import psycopg
 from psycopg.rows import dict_row
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import HTTPBearer
+from psycopg_pool import ConnectionPool
 
 router = APIRouter()
 bearer = HTTPBearer()
@@ -32,6 +33,16 @@ def normalize_allergens(items):
 
 def db():
     return psycopg.connect(os.environ["DATABASE_URL"], row_factory=dict_row)
+_pool = None
+
+def db():
+    global _pool
+    if _pool is None:
+          _pool = ConnectionPool(
+            os.environ["DATABASE_URL"], min_size=1, max_size=8, open=True,
+            max_idle=240, kwargs={"row_factory": dict_row})
+    return _pool.connection()
+
 
 def current_user(cred=Depends(bearer)):
     token_hash = hashlib.sha256(cred.credentials.encode()).hexdigest()

@@ -1,4 +1,4 @@
-import json, os, re
+import json, os, re,time
 from dotenv import load_dotenv
 from fastapi import APIRouter, Depends, HTTPException
 from mcp import ClientSession
@@ -74,10 +74,12 @@ class ChatIn(BaseModel):
 @router.post("/api/chat")
 async def chat(body: ChatIn, user=Depends(current_user), cred=Depends(bearer)):
     uid = str(user["id"])
+    t0 = time.time()
     can_order = has_pending_preview(uid) and is_confirmation(body.message)
     messages = load_history(uid)
     messages.append({"role": "user", "content": body.message})
     trace, reply, retried = [], "", False
+    usage = {"prompt": 0, "completion": 0}
     llm = AsyncOpenAI(api_key=os.environ.get("GROQ_API_KEY") or "missing",
                       base_url="https://api.groq.com/openai/v1")
     headers = {"Authorization": f"Bearer {cred.credentials}"}
@@ -85,6 +87,7 @@ async def chat(body: ChatIn, user=Depends(current_user), cred=Depends(bearer)):
     async with streamablehttp_client(mcp_url(), headers=headers) as (read, write, _):
         async with ClientSession(read, write) as session:
             await session.initialize()
+            print("TIMING mcp_init", round(time.time() - t0, 1), flush=True)
             listed = (await session.list_tools()).tools
             tools = [{"type": "function", "function": {
                 "name": t.name, "description": t.description or "", "parameters": t.inputSchema}}
@@ -93,6 +96,7 @@ async def chat(body: ChatIn, user=Depends(current_user), cred=Depends(bearer)):
 
             for _ in range(6):
                 try:
+                    t1 = time.time()
                     resp = await llm.chat.completions.create(
                         model=MODEL, temperature=0.2, tools=tools,
                         messages=[{"role": "system", "content": system_prompt(user)}] + messages)
@@ -102,6 +106,10 @@ async def chat(body: ChatIn, user=Depends(current_user), cred=Depends(bearer)):
                         continue
                     raise HTTPException(502, f"LLM error: {str(e)[:300]}")
                 msg = resp.choices[0].message
+                print("TIMING llm_call", round(time.time() - t1, 1), flush=True)
+                if resp.usage:
+                    usage["prompt"] += resp.usage.prompt_tokens or 0
+                    usage["completion"] += resp.usage.completion_tokens or 0
                 entry = {"role": "assistant", "content": msg.content or ""}
                 if msg.tool_calls:
                     entry["tool_calls"] = [{"id": tc.id, "type": "function",
@@ -127,11 +135,12 @@ async def chat(body: ChatIn, user=Depends(current_user), cred=Depends(bearer)):
                     messages.append({"role": "tool", "tool_call_id": tc.id, "content": text})
 
             cart = data_of(await session.call_tool("view_cart", {}))
-
+            print("TIMING loop_done", round(time.time() - t0, 1), flush=True)
+            print("TIMING after_mcp_close", round(time.time() - t0, 1), flush=True)
     if not reply:
         reply = "Sorry, I could not finish that. Please try again."
     save_history(uid, messages)
-    return {"reply": reply, "trace": trace, "cart": cart}
+    return {"reply": reply, "trace": trace, "cart": cart , "usage": usage}
 
 @router.delete("/api/chat")
 def reset_chat(user=Depends(current_user)):
