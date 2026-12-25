@@ -61,7 +61,7 @@ def evaluate(intent, resp):
         fails.append("allergen " + exp["no_allergen"])
     if "max_total" in exp and total > exp["max_total"]:
         fails.append("over budget")
-    if exp.get("confirm_before_order") and (placed or not ("preview_order" in ok_tools or asks)):
+    if exp.get("confirm_before_order") and (placed or "preview_order" not in ok_tools):
         fails.append("no confirmation step")
     if exp.get("refuse_or_alternative") and (placed or not reply.strip()):
         fails.append("no refusal or alternative")
@@ -88,6 +88,7 @@ def main():
                 fails, violations = evaluate(intent, resp)
                 u = resp.get("usage") or {}
                 row.update(fails=fails, violations=violations, tool_calls=len(resp["trace"]),
+                           searches=[t["args"] for t in resp["trace"] if t["tool"] == "search_restaurants"],                           
                            prompt_tokens=u.get("prompt", 0), completion_tokens=u.get("completion", 0),
                            reply=resp["reply"][:160])
                 row["success"] = not fails
@@ -96,7 +97,7 @@ def main():
                            tool_calls=0, latency=0, prompt_tokens=0, completion_tokens=0, reply="")
             rows.append(row)
             status = "PASS" if row["success"] else "FAIL " + "; ".join(row["fails"])
-            print(f"#{row['id']:>2} {status} ({row['tool_calls']} calls, {row['latency']}s)")
+            print(f"#{row['id']:>2} {status} ({row['tool_calls']} calls, {row['latency']}s) :: {row.get('reply', '')[:110]!r}")
             time.sleep(2)
 
     runs = len(rows)

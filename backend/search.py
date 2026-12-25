@@ -62,7 +62,7 @@ def search_dishes(user, query="", cuisine="", max_price=None, min_rating=0, max_
           AND d.veg_type = ANY(%s) AND (NOT %s OR d.jain_friendly)
           AND d.allergens IS NOT NULL
           AND NOT EXISTS (SELECT 1 FROM unnest(d.allergens) a WHERE lower(a) = ANY(%s))
-          AND d.name ILIKE %s AND r.cuisine ILIKE %s
+           AND (d.name ILIKE %s OR r.name ILIKE %s) AND r.cuisine ILIKE %s       
           AND d.price <= %s AND r.rating >= %s
           AND d.spice_level BETWEEN %s AND %s
         ORDER BY r.rating DESC, d.price
@@ -74,7 +74,7 @@ def search_dishes(user, query="", cuisine="", max_price=None, min_rating=0, max_
             (user["city"],)).fetchone()
         rows = conn.execute(sql, (
             user["city"], DIETS[user["diet"]], user["diet"] == "jain", user["allergens"],
-            f"%{query}%", f"%{cuisine}%", price_limit, min_rating, min_spice, max_spice)).fetchall()
+        f"%{query}%", f"%{query}%", f"%{cuisine}%", price_limit, min_rating, min_spice, max_spice)).fetchall()
 
     results = []
     for row in rows:
