@@ -28,6 +28,8 @@ app.include_router(eval_router)
 def health():
     with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
         conn.execute("SELECT 1")
+    @app.api_route("/health", methods=["GET", "HEAD"])
+    
 
     return {
         "status": "ok",
