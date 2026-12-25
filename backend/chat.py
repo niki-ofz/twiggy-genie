@@ -9,7 +9,7 @@ from backend.search import bearer, current_user, db
 
 load_dotenv(override=True)
 router = APIRouter()
-MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
+MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b").strip()
 YES = {"yes", "yeah", "yep", "ok", "okay", "sure", "confirm", "confirmed",
        "proceed", "aamam", "aama", "sari", "seri"}
 NO = {"no", "not", "dont", "don't", "cancel", "wait", "stop", "nope"}
@@ -80,7 +80,7 @@ async def chat(body: ChatIn, user=Depends(current_user), cred=Depends(bearer)):
     messages.append({"role": "user", "content": body.message})
     trace, reply, retried = [], "", False
     usage = {"prompt": 0, "completion": 0}
-    llm = AsyncOpenAI(api_key=os.environ.get("GROQ_API_KEY") or "missing",
+    llm = AsyncOpenAI(api_key=(os.environ.get("GROQ_API_KEY") or "missing").strip(), 
                       base_url="https://api.groq.com/openai/v1")
     headers = {"Authorization": f"Bearer {cred.credentials}"}
 
