@@ -23,18 +23,11 @@ app = FastAPI(lifespan=lifespan)
 from backend.eval import router as eval_router
 app.include_router(eval_router)
 
-
-@app.get("/health")
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health():
     with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
         conn.execute("SELECT 1")
-    @app.api_route("/health", methods=["GET", "HEAD"])
-    
-
-    return {
-        "status": "ok",
-        "db": "connected"
-    }
+    return {"status": "ok", "db": "connected"}
 
 
 from backend.search import router as search_router
