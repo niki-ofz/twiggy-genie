@@ -101,6 +101,9 @@ async def chat(body: ChatIn, user=Depends(current_user), cred=Depends(bearer)):
                         model=MODEL, temperature=0.2, tools=tools,
                         messages=[{"role": "system", "content": system_prompt(user)}] + messages)
                 except Exception as e:
+                    raw_key = os.environ.get("GROQ_API_KEY") or ""
+                    print("LLM_DIAG key_len", len(raw_key), "has_edge_whitespace", raw_key != raw_key.strip(),
+                          "cause", type(e.__cause__).__name__, "model", repr(MODEL), flush=True)
                     if not retried and "tool" in str(e).lower():
                         retried = True
                         continue
