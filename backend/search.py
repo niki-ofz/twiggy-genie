@@ -40,7 +40,9 @@ def db():
     if _pool is None:
           _pool = ConnectionPool(
             os.environ["DATABASE_URL"], min_size=1, max_size=8, open=True,
-            max_idle=240, kwargs={"row_factory": dict_row})
+            max_idle=120,  max_lifetime=600,
+            check=ConnectionPool.check_connection,
+            kwargs={"row_factory": dict_row})
     return _pool.connection()
 
 
