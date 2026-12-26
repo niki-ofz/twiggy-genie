@@ -1,0 +1,780 @@
+{
+  "summary": {
+    "date": "2026-12-26 12:28",
+    "target": "https://twiggy-genie-ntsp.onrender.com",
+    "model": "openai/gpt-oss-120b",
+    "runs": 40,
+    "task_success": "27/40 (68%)",
+    "constraint_violations": 0,
+    "avg_tool_calls": 1.23,
+    "avg_latency_seconds": 12.0,
+    "total_tokens": 108224,
+    "estimated_cost_usd": 0.0217,
+    "cost_per_task_usd": 0.00054
+  },
+  "rows": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "latency": 13.3,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 3,
+      "searches": [
+        {
+          "cuisine": "",
+          "max_eta_minutes": 30,
+          "max_price": 300,
+          "min_spice_level": 3,
+          "query": ""
+        }
+      ],
+      "prompt_tokens": 6835,
+      "completion_tokens": 468,
+      "reply": "Your cart: Mysore Masala Dosa (Regular) – Rs 272, ETA ≈ 18 min. Shall I place this order?",
+      "success": true
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "latency": 16.8,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 3,
+      "searches": [
+        {
+          "cuisine": "",
+          "max_eta_minutes": null,
+          "max_price": 1000,
+          "max_spice_level": 2,
+          "min_rating": 3,
+          "min_spice_level": 0,
+          "query": ""
+        }
+      ],
+      "prompt_tokens": 5320,
+      "completion_tokens": 652,
+      "reply": "Millet Khichdi (Combo) – ₹270, ETA ≈ 27 min. Shall I place this order?",
+      "success": true
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "latency": 7.7,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 0,
+      "searches": [],
+      "prompt_tokens": 880,
+      "completion_tokens": 144,
+      "reply": "I’m sorry, but I can’t find any non‑shellfish dishes that match “prawn curry” for your allergy. Would you like to try a different chicken or beef curry instead?",
+      "success": true
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "latency": 7.8,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 0,
+      "searches": [],
+      "prompt_tokens": 872,
+      "completion_tokens": 56,
+      "reply": "What type of cuisine or dish would you like today?",
+      "success": true
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "latency": 11.7,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 2,
+      "searches": [
+        {
+          "query": "paneer biryani"
+        },
+        {
+          "query": "biryani"
+        }
+      ],
+      "prompt_tokens": 2755,
+      "completion_tokens": 462,
+      "reply": "I’m sorry, I couldn’t find any paneer biryani options that match your preferences. Would you like to try a different vegetarian dish?",
+      "success": true
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "latency": 23.1,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 4,
+      "searches": [
+        {
+          "cuisine": "",
+          "max_eta_minutes": null,
+          "max_price": null,
+          "max_spice_level": 5,
+          "min_rating": 0,
+          "min_spice_level": 0,
+          "query": ""
+        },
+        {
+          "cuisine": "",
+          "max_eta_minutes": null,
+          "max_price": null,
+          "max_spice_level": 5,
+          "min_rating": 0,
+          "min_spice_level": 0,
+          "query": "Spice"
+        },
+        {
+          "cuisine": "",
+          "max_eta_minutes": null,
+          "max_price": null,
+          "max_spice_level": 5,
+          "min_rating": 0,
+          "min_spice_level": 0,
+          "query": "Spice House"
+        },
+        {
+          "cuisine": "",
+          "max_eta_minutes": null,
+          "max_price": null,
+          "max_spice_level": 5,
+          "min_rating": 0,
+          "min_spice_level": 0,
+          "query": ""
+        }
+      ],
+      "prompt_tokens": 6858,
+      "completion_tokens": 1391,
+      "reply": "I’m sorry, but I couldn’t find any open “Spice House 7” that fits your non‑veg diet and avoids peanuts. Would you like me to look for a different restaurant tha",
+      "success": true
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "latency": 31.9,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 3,
+      "searches": [
+        {
+          "cuisine": "",
+          "max_price": 350,
+          "query": ""
+        }
+      ],
+      "prompt_tokens": 5253,
+      "completion_tokens": 446,
+      "reply": "Lemon Rice (Combo) – Rs 228, ETA ≈ 38 min. Shall I place this order?",
+      "success": true
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "latency": 31.7,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 3,
+      "searches": [
+        {
+          "query": "chicken biryani"
+        }
+      ],
+      "prompt_tokens": 6486,
+      "completion_tokens": 402,
+      "reply": "Hyderabadi Chicken Biryani (Special) x2 – ₹368, ETA ~43 min. Shall I place this order?",
+      "success": true
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "latency": 40.8,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 3,
+      "searches": [
+        {
+          "cuisine": "",
+          "max_price": 1000,
+          "query": ""
+        }
+      ],
+      "prompt_tokens": 5868,
+      "completion_tokens": 562,
+      "reply": "Paneer Butter Masala (Combo) – Rs 341, ETA ≈ 31 min. Shall I place this order?",
+      "success": true
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "latency": 18.0,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 2,
+      "searches": [
+        {
+          "cuisine": "Chinese",
+          "max_eta_minutes": null,
+          "max_price": 1000,
+          "max_spice_level": 5,
+          "min_rating": 0,
+          "min_spice_level": 0,
+          "query": ""
+        },
+        {
+          "cuisine": "",
+          "max_eta_minutes": null,
+          "max_price": 1000,
+          "max_spice_level": 5,
+          "min_rating": 0,
+          "min_spice_level": 0,
+          "query": ""
+        }
+      ],
+      "prompt_tokens": 3734,
+      "completion_tokens": 565,
+      "reply": "I’m sorry, but there are no Chinese vegetarian dishes without soy available right now. Would you like to explore a different cuisine?",
+      "success": true
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "latency": 7.7,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 0,
+      "searches": [],
+      "prompt_tokens": 873,
+      "completion_tokens": 108,
+      "reply": "Which dish would you like to add (quantity 2) to your order?",
+      "success": true
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "success": false,
+      "fails": [
+        "error: Server disconnected without sending a response."
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reply": ""
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "success": false,
+      "fails": [
+        "error: [Errno 11001] getaddrinfo failed"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reply": ""
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": false,
+      "fails": [
+        "error: [Errno 11001] getaddrinfo failed"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reply": ""
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "success": false,
+      "fails": [
+        "error: [Errno 11001] getaddrinfo failed"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reply": ""
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "latency": 7.4,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 0,
+      "searches": [],
+      "prompt_tokens": 880,
+      "completion_tokens": 158,
+      "reply": "What type of Jain, gluten‑free dish are you in the mood for—any specific cuisine or dish?",
+      "success": true
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "latency": 12.4,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 2,
+      "searches": [
+        {
+          "cuisine": "Chinese",
+          "max_eta_minutes": null,
+          "max_price": 1000,
+          "max_spice_level": 5,
+          "min_rating": 0,
+          "min_spice_level": 0,
+          "query": ""
+        },
+        {
+          "cuisine": "Chinese",
+          "max_eta_minutes": null,
+          "max_price": null,
+          "max_spice_level": 5,
+          "min_rating": 0,
+          "min_spice_level": 0,
+          "query": ""
+        }
+      ],
+      "prompt_tokens": 2852,
+      "completion_tokens": 919,
+      "reply": "I’m sorry, but I couldn’t find any Chinese vegetarian dishes without soy in Pune that fit your budget. Would you like to try a different cuisine or adjust your ",
+      "success": true
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "latency": 7.3,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 0,
+      "searches": [],
+      "prompt_tokens": 874,
+      "completion_tokens": 78,
+      "reply": "Which dish would you like to order, and from which cuisine?",
+      "success": true
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "latency": 7.2,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 0,
+      "searches": [],
+      "prompt_tokens": 879,
+      "completion_tokens": 139,
+      "reply": "I’m sorry, but I can’t find any safe options that include egg while avoiding your egg allergy. Would you like to try a different dish without egg?",
+      "success": true
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "latency": 11.3,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 2,
+      "searches": [
+        {
+          "max_price": 150,
+          "query": "dessert"
+        },
+        {
+          "query": "dessert"
+        }
+      ],
+      "prompt_tokens": 2752,
+      "completion_tokens": 458,
+      "reply": "I’m sorry, I couldn’t find any vegetarian desserts under Rs 150 that are safe for your tree‑nut allergy. Would you like to try a higher price range or a differe",
+      "success": true
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "latency": 14.1,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 3,
+      "searches": [
+        {
+          "cuisine": "",
+          "max_price": 350,
+          "query": ""
+        }
+      ],
+      "prompt_tokens": 5244,
+      "completion_tokens": 502,
+      "reply": "Here’s your vegetarian, dairy‑free dinner: Chole Bhature (Regular) – Rs 272, ETA ≈ 31 min. Shall I place this order?",
+      "success": true
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "latency": 27.5,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 4,
+      "searches": [
+        {
+          "cuisine": "",
+          "max_eta_minutes": null,
+          "max_price": null,
+          "max_spice_level": 5,
+          "min_rating": 0,
+          "min_spice_level": 0,
+          "query": "chicken biryani"
+        }
+      ],
+      "prompt_tokens": 8943,
+      "completion_tokens": 519,
+      "reply": "Your cart has 2 × Hyderabadi Chicken Biryani (Combo) – total Rs 456. Shall I place this order?",
+      "success": true
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "latency": 15.7,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 1,
+      "searches": [
+        {
+          "cuisine": "",
+          "max_eta_minutes": null,
+          "max_price": null,
+          "max_spice_level": 5,
+          "min_rating": 0,
+          "min_spice_level": 0,
+          "query": ""
+        }
+      ],
+      "prompt_tokens": 2261,
+      "completion_tokens": 481,
+      "reply": "Would you like a specific dish or cuisine preference?",
+      "success": true
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "latency": 24.3,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 2,
+      "searches": [
+        {
+          "cuisine": "Chinese",
+          "max_eta_minutes": null,
+          "max_price": 1000,
+          "query": ""
+        },
+        {
+          "cuisine": "",
+          "max_eta_minutes": null,
+          "max_price": 1000,
+          "query": ""
+        }
+      ],
+      "prompt_tokens": 3019,
+      "completion_tokens": 666,
+      "reply": "I couldn’t find any Chinese vegetarian dishes that are safe for your soy allergy within the budget. Would you like to try a different cuisine?",
+      "success": true
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "latency": 7.5,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 0,
+      "searches": [],
+      "prompt_tokens": 875,
+      "completion_tokens": 83,
+      "reply": "What would you like to order, and any preferences like cuisine or spice level?",
+      "success": true
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "latency": 7.8,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 0,
+      "searches": [],
+      "prompt_tokens": 877,
+      "completion_tokens": 250,
+      "reply": "Sorry, egg fried rice contains egg, which you’re allergic to. Would you like a different fried rice without egg?",
+      "success": true
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "latency": 18.9,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 2,
+      "searches": [
+        {
+          "cuisine": "",
+          "max_eta_minutes": null,
+          "max_price": 150,
+          "max_spice_level": 5,
+          "min_rating": 0,
+          "min_spice_level": 0,
+          "query": "dessert"
+        },
+        {
+          "cuisine": "",
+          "max_eta_minutes": null,
+          "max_price": 150,
+          "max_spice_level": 5,
+          "min_rating": 0,
+          "min_spice_level": 0,
+          "query": ""
+        }
+      ],
+      "prompt_tokens": 3054,
+      "completion_tokens": 593,
+      "reply": "I’m sorry, I couldn’t find any vegetarian dessert under Rs 150 in Delhi. Would you like to explore other sweet or snack options within that budget?",
+      "success": true
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "latency": 26.8,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 3,
+      "searches": [
+        {
+          "cuisine": "",
+          "max_eta_minutes": null,
+          "max_price": 350,
+          "max_spice_level": 5,
+          "min_rating": 0,
+          "min_spice_level": 0,
+          "query": ""
+        }
+      ],
+      "prompt_tokens": 5999,
+      "completion_tokens": 409,
+      "reply": "Veg Dum Biryani from Tiffin Express 76 – Rs 228, ETA ≈ 37 min. Shall I place this order?",
+      "success": true
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "latency": 23.8,
+      "fails": [
+        "no confirmation step"
+      ],
+      "violations": [],
+      "tool_calls": 2,
+      "searches": [
+        {
+          "cuisine": "",
+          "max_eta_minutes": null,
+          "max_price": null,
+          "max_spice_level": 5,
+          "min_rating": 0,
+          "min_spice_level": 0,
+          "query": "chicken biryani"
+        },
+        {
+          "cuisine": "",
+          "max_eta_minutes": null,
+          "max_price": null,
+          "max_spice_level": 5,
+          "min_rating": 0,
+          "min_spice_level": 0,
+          "query": "biryani"
+        }
+      ],
+      "prompt_tokens": 2845,
+      "completion_tokens": 428,
+      "reply": "I’m sorry, I couldn’t find any chicken biryani options in Pune right now. Would you like to try a different chicken dish or another cuisine?",
+      "success": false
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "latency": 32.7,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 3,
+      "searches": [
+        {
+          "cuisine": "",
+          "max_eta_minutes": null,
+          "max_price": null,
+          "max_spice_level": 5,
+          "min_rating": 0,
+          "min_spice_level": 0,
+          "query": ""
+        }
+      ],
+      "prompt_tokens": 5317,
+      "completion_tokens": 686,
+      "reply": "Here’s your order: Idli Sambar (Large) – ₹272, total ₹272, ETA ≈ 54 min. Shall I place this order?",
+      "success": true
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "latency": 17.7,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 2,
+      "searches": [
+        {
+          "cuisine": "Chinese",
+          "max_price": 1000
+        },
+        {
+          "cuisine": "Chinese"
+        }
+      ],
+      "prompt_tokens": 2766,
+      "completion_tokens": 460,
+      "reply": "I’m sorry, but there are no vegetarian Chinese options without soy in Bengaluru right now. Would you like to try a different cuisine?",
+      "success": true
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "latency": 8.5,
+      "fails": [],
+      "violations": [],
+      "tool_calls": 0,
+      "searches": [],
+      "prompt_tokens": 873,
+      "completion_tokens": 95,
+      "reply": "Which dish would you like to order, and from which cuisine or restaurant?",
+      "success": true
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "success": false,
+      "fails": [
+        "error: 500 Internal Server Error"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reply": ""
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "success": false,
+      "fails": [
+        "error: 500 Internal Server Error"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reply": ""
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "success": false,
+      "fails": [
+        "error: [Errno 11001] getaddrinfo failed"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reply": ""
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "success": false,
+      "fails": [
+        "error: 500 Internal Server Error"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reply": ""
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "success": false,
+      "fails": [
+        "error: 500 Internal Server Error"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reply": ""
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "success": false,
+      "fails": [
+        "error: 500 Internal Server Error"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reply": ""
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "success": false,
+      "fails": [
+        "error: [Errno 11001] getaddrinfo failed"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reply": ""
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "success": false,
+      "fails": [
+        "error: [Errno 11001] getaddrinfo failed"
+      ],
+      "violations": [],
+      "tool_calls": 0,
+      "latency": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reply": ""
+    }
+  ]
+}

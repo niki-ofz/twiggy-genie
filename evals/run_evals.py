@@ -25,7 +25,13 @@ def diet_violation(profile, d):
 def post(client, path, body, token=None, retries=4):
     headers = {"Authorization": "Bearer " + token} if token else {}
     for attempt in range(retries):
-        r = client.post(BASE + path, json=body, headers=headers)
+        try:
+            r = client.post(BASE + path, json=body, headers=headers)
+        except httpx.TransportError as e:
+            if attempt < retries - 1:
+                time.sleep(10)
+                continue
+            raise RuntimeError("network: " + str(e)[:100])
         if r.status_code < 400:
             return r.json()
         if attempt < retries - 1 and r.status_code in (429, 500, 502, 503):
@@ -74,10 +80,15 @@ def evaluate(intent, resp):
     return fails, violations
 
 def main():
-    n = int(sys.argv[1]) if len(sys.argv) > 1 else len(intents)
+    arg = sys.argv[1] if len(sys.argv) > 1 else ""
+    if arg.startswith("ids="):
+        wanted = {int(x) for x in arg[4:].split(",")}
+        chosen = [i for i in intents if i["id"] in wanted]
+    else:
+        chosen = intents[: int(arg)] if arg else intents    
     rows = []
     with httpx.Client(timeout=180) as client:
-        for intent in intents[:n]:
+        for intent in chosen:
             p = intent["profile"]
             row = {"id": intent["id"], "text": intent["text"]}
             try:

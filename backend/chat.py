@@ -87,9 +87,11 @@ async def chat(body: ChatIn, user=Depends(current_user), cred=Depends(bearer)):
     messages = load_history(uid)
     messages.append({"role": "user", "content": body.message})
     trace, reply, retried = [], "", False
+    failure = None
     usage = {"prompt": 0, "completion": 0}
     llm = AsyncOpenAI(api_key=(os.environ.get("GROQ_API_KEY") or "missing").strip(), 
                       base_url="https://api.groq.com/openai/v1")
+  
     headers = {"Authorization": f"Bearer {cred.credentials}"}
 
     async with streamablehttp_client(mcp_url(), headers=headers) as (read, write, _):
@@ -115,7 +117,8 @@ async def chat(body: ChatIn, user=Depends(current_user), cred=Depends(bearer)):
                     if not retried and "tool" in str(e).lower():
                         retried = True
                         continue
-                    raise HTTPException(502, f"LLM error: {str(e)[:300]}")
+                    failure = e
+                    break      
                 msg = resp.choices[0].message
                 print("TIMING llm_call", round(time.time() - t1, 1), flush=True)
                 if resp.usage:
@@ -148,6 +151,21 @@ async def chat(body: ChatIn, user=Depends(current_user), cred=Depends(bearer)):
             cart = data_of(await session.call_tool("view_cart", {}))
             print("TIMING loop_done", round(time.time() - t0, 1), flush=True)
             print("TIMING after_mcp_close", round(time.time() - t0, 1), flush=True)
+            cart = data_of(await session.call_tool("view_cart", {}))
+            print("TIMING loop_done", round(time.time() - t0, 1), flush=True)
+
+    print("TIMING after_mcp_close", round(time.time() - t0, 1), flush=True)
+
+    if failure:
+        busy = "429" in str(failure)
+        raise HTTPException(503 if busy else 502,
+            "Genie is busy right now (AI rate limit). Please try again in a few minutes."
+            if busy else f"LLM error: {str(failure)[:200]}")
+
+    if not reply:
+        reply = "Sorry, I could not finish that. Please try again."
+    save_history(uid, messages)
+    return {"reply": reply, "trace": trace, "cart": cart, "usage": usage}
     if not reply:
         reply = "Sorry, I could not finish that. Please try again."
     save_history(uid, messages)
